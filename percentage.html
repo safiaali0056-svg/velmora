@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentage Calculator | Velmora</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8F5FF;
+            color: #25213A;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(100,60,180,0.1);
+        }
+
+        h1 {
+            color: #7040D5;
+            text-align: center;
+        }
+
+        .calculator {
+            background: #F8F5FF;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        h3 {
+            color: #7040D5;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #DCCBFF;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #7040D5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .result {
+            color: #7040D5;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #7040D5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Percentage Calculator</h1>
+
+    <!-- Calculator 1 -->
+    <div class="calculator">
+        <h3>1. Find Percentage of a Number</h3>
+
+        <input type="number" id="percent1" placeholder="Enter percentage">
+        <input type="number" id="number1" placeholder="Enter total number">
+
+        <button onclick="calculateOne()">Calculate</button>
+
+        <p class="result" id="result1"></p>
+    </div>
+
+    <!-- Calculator 2 -->
+    <div class="calculator">
+        <h3>2. Find What Percentage</h3>
+
+        <input type="number" id="part" placeholder="Enter first number">
+        <input type="number" id="whole" placeholder="Enter total number">
+
+        <button onclick="calculateTwo()">Calculate</button>
+
+        <p class="result" id="result2"></p>
+    </div>
+
+    <!-- Calculator 3 -->
+    <div class="calculator">
+        <h3>3. Percentage Increase or Decrease</h3>
+
+        <input type="number" id="oldValue" placeholder="Enter original value">
+        <input type="number" id="newValue" placeholder="Enter new value">
+
+        <button onclick="calculateThree()">Calculate</button>
+
+        <p class="result" id="result3"></p>
+    </div>
+
+    <a href="index.html">← Back to Home</a>
+
+</div>
+
+<script>
+
+function calculateOne() {
+    let p = Number(document.getElementById("percent1").value);
+    let n = Number(document.getElementById("number1").value);
+
+    if (document.getElementById("percent1").value === "" ||
+        document.getElementById("number1").value === "") {
+        document.getElementById("result1").innerText = "Please fill both fields.";
+        return;
+    }
+
+    document.getElementById("result1").innerText =
+        "Result: " + ((p / 100) * n).toFixed(2);
+}
+
+function calculateTwo() {
+    let part = Number(document.getElementById("part").value);
+    let whole = Number(document.getElementById("whole").value);
+
+    if (document.getElementById("part").value === "" ||
+        document.getElementById("whole").value === "" || whole === 0) {
+        document.getElementById("result2").innerText = "Enter valid numbers. Total cannot be zero.";
+        return;
+    }
+
+    document.getElementById("result2").innerText =
+        "Result: " + ((part / whole) * 100).toFixed(2) + "%";
+}
+
+function calculateThree() {
+    let oldVal = Number(document.getElementById("oldValue").value);
+    let newVal = Number(document.getElementById("newValue").value);
+
+    if (document.getElementById("oldValue").value === "" ||
+        document.getElementById("newValue").value === "" || oldVal === 0) {
+        document.getElementById("result3").innerText = "Enter valid numbers. Original value cannot be zero.";
+        return;
+    }
+
+    let change = ((newVal - oldVal) / Math.abs(oldVal)) * 100;
+
+    let type = change > 0 ? "Increase" :
+               change < 0 ? "Decrease" : "No Change";
+
+    document.getElementById("result3").innerText =
+        type + ": " + Math.abs(change).toFixed(2) + "%";
+}
+
+</script>
+
+</body>
+</html>

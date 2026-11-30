@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter | Velmora</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8F5FF;
+            color: #25213A;
+            display: flex;
+            justify-content: center;
+            padding: 50px 15px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(100,60,180,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #7040D5;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border: 1px solid #DCCBFF;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat {
+            background: #F3EDFF;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat h2 {
+            color: #7040D5;
+            margin: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #7040D5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #7040D5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Word Counter</h1>
+
+    <p>Enter or paste your text below:</p>
+
+    <textarea id="textInput"
+    placeholder="Start typing here..."
+    oninput="countText()"></textarea>
+
+    <div class="stats">
+
+        <div class="stat">
+            <p>Words</p>
+            <h2 id="words">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Characters</p>
+            <h2 id="characters">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Without Spaces</p>
+            <h2 id="noSpaces">0</h2>
+        </div>
+
+    </div>
+
+    <button onclick="clearText()">Clear Text</button>
+
+    <a href="index.html">← Back to Home</a>
+
+</div>
+
+<script>
+function countText() {
+
+    let text = document.getElementById("textInput").value;
+
+    let words = text.trim() === ""
+        ? 0
+        : text.trim().split(/\s+/).length;
+
+    let characters = text.length;
+
+    let noSpaces = text.replace(/\s/g, "").length;
+
+    document.getElementById("words").innerText = words;
+
+    document.getElementById("characters").innerText = characters;
+
+    document.getElementById("noSpaces").innerText = noSpaces;
+}
+
+function clearText() {
+
+    document.getElementById("textInput").value = "";
+
+    countText();
+}
+</script>
+
+</body>
+</html>

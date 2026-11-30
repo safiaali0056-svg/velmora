@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator | Velmora</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .emi-box {
+            max-width: 550px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #F7F3FF;
+            border: 1px solid #E9E0F8;
+            border-radius: 16px;
+        }
+
+        .emi-box h1 {
+            color: #6C3BD1;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .emi-box label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .emi-box input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #DDD1F5;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .emi-box button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #6C3BD1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .emi-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .emi-result h2 {
+            color: #6C3BD1;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">✦ Velmora</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#tools">Tools</a>
+        </nav>
+    </header>
+
+    <div class="emi-box">
+
+        <h1>EMI Calculator</h1>
+
+        <label>Loan Amount (₹)</label>
+        <input type="number" id="amount" placeholder="Example: 500000" min="1">
+
+        <label>Annual Interest Rate (%)</label>
+        <input type="number" id="rate" placeholder="Example: 8.5" min="0" step="any">
+
+        <label>Loan Tenure (Years)</label>
+        <input type="number" id="years" placeholder="Example: 5" min="1" step="any">
+
+        <button onclick="calculateEMI()">Calculate EMI</button>
+
+        <div class="emi-result" id="result">
+            <h2 id="monthlyEMI"></h2>
+            <p id="totalPayment"></p>
+            <p id="totalInterest"></p>
+        </div>
+
+    </div>
+
+    <script>
+        function calculateEMI() {
+
+            const principal = Number(document.getElementById("amount").value);
+            const annualRate = Number(document.getElementById("rate").value);
+            const years = Number(document.getElementById("years").value);
+
+            if (
+                !Number.isFinite(principal) ||
+                !Number.isFinite(annualRate) ||
+                !Number.isFinite(years) ||
+                principal <= 0 ||
+                annualRate < 0 ||
+                years <= 0
+            ) {
+                alert("Please enter valid loan details.");
+                return;
+            }
+
+            const months = years * 12;
+            const monthlyRate = annualRate / 12 / 100;
+
+            let emi;
+
+            if (monthlyRate === 0) {
+                emi = principal / months;
+            } else {
+                const factor = Math.pow(1 + monthlyRate, months);
+                emi = principal * monthlyRate * factor / (factor - 1);
+            }
+
+            const total = emi * months;
+            const interest = total - principal;
+
+            document.getElementById("monthlyEMI").innerText =
+                "Monthly EMI: ₹" + emi.toLocaleString("en-IN", {
+                    maximumFractionDigits: 2
+                });
+
+            document.getElementById("totalPayment").innerText =
+                "Total Payment: ₹" + total.toLocaleString("en-IN", {
+                    maximumFractionDigits: 2
+                });
+
+            document.getElementById("totalInterest").innerText =
+                "Total Interest: ₹" + interest.toLocaleString("en-IN", {
+                    maximumFractionDigits: 2
+                });
+
+            document.getElementById("result").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
